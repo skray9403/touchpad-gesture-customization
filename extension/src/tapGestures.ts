@@ -219,6 +219,12 @@ export class TapGestureExtension implements ISubExtension {
                 if (Main.overview.visible) Main.overview.hide();
                 showScreenshotUI();
                 break;
+            case TapGestureType.PASTE:
+                getVirtualKeyboard().sendKeys([
+                    Clutter.KEY_Control_L,
+                    Clutter.KEY_v,
+                ]);
+                break;
         }
     }
 

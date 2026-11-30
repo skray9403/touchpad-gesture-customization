@@ -136,6 +136,7 @@ function bindPrefsSettings(builder: GtkBuilder, settings: Gio.Settings) {
 
     bind_int_value('alttab-delay', settings, builder);
     bind_int_value('hold-swipe-delay-duration', settings, builder);
+    bind_int_value('long-press-delay-duration', settings, builder);
 
     bind_boolean_value('follow-natural-scroll', settings, builder);
     bind_boolean_value(
@@ -155,6 +156,7 @@ function bindPrefsSettings(builder: GtkBuilder, settings: Gio.Settings) {
 
     bind_boolean_value('allow-minimize-window', settings, builder);
     bind_boolean_value('allow-fullscreen-window', settings, builder);
+    bind_boolean_value('stack-windows-on-fullscreen-swipe', settings, builder);
     bind_boolean_value('alttab-all-workspaces', settings, builder);
 
     bind_combo_box('vertical-swipe-3-fingers-gesture', settings, builder);
@@ -166,6 +168,8 @@ function bindPrefsSettings(builder: GtkBuilder, settings: Gio.Settings) {
     bind_combo_box('pinch-4-finger-gesture', settings, builder);
     bind_combo_box('tap-3-finger-gesture', settings, builder);
     bind_combo_box('tap-4-finger-gesture', settings, builder);
+    bind_combo_box('long-press-3-finger-gesture', settings, builder);
+    bind_combo_box('long-press-4-finger-gesture', settings, builder);
     bind_combo_box('overview-navigation-states', settings, builder);
     bind_combo_box('workspace-switching-states', settings, builder);
 }

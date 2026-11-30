@@ -3,6 +3,7 @@ import GLib from 'gi://GLib';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import {
     AllSettingsKeys,
+    LongPressGestureType,
     PinchGestureType,
     TapGestureType,
     VerticalSwipeGestureType,
@@ -27,6 +28,9 @@ import {MediaControlGestureExtension} from './src/mediaControl.js';
 import {PinchVolumeControlExtension} from './src/pinchGestures/volumeControl.js';
 import {TapGestureExtension} from './src/tapGestures.js';
 import {PinchKeyboardBacklightControlExtension} from './src/pinchGestures/keyboardBacklightControl.js';
+import {LongPressGestureExtension} from './src/longPressMoveWindow.js';
+import {FullscreenAndWindowSwitchingExtension} from './src/fullscreenAndWindowSwitching.js';
+import {HorizontalActionSwipeExtension} from './src/horizontalActionSwipe.js';
 
 export default class TouchpadGestureCustomization extends Extension {
     private _extensions: ISubExtension[];
@@ -43,6 +47,7 @@ export default class TouchpadGestureCustomization extends Extension {
         this._addReloadDelayFor = [
             'touchpad-speed-scale',
             'alttab-delay',
+            'long-press-delay-duration',
             'touchpad-pinch-speed',
             'volume-control-speed',
             'brightness-control-speed',
@@ -90,6 +95,19 @@ export default class TouchpadGestureCustomization extends Extension {
         this._initializeSettings();
         this._extensions = [];
         if (this.settings === undefined) return;
+
+        /**
+         * Long Press Gestures (registered first so an active long-press drag
+         * cleanly intercepts TOUCHPAD_SWIPE events before swipe trackers)
+         */
+
+        const longPressFingersToGestureMap =
+            this._getLongPressFingersAndGestureType();
+
+        if (longPressFingersToGestureMap.size)
+            this._extensions.push(
+                new LongPressGestureExtension(longPressFingersToGestureMap)
+            );
 
         const verticalSwipeToFingersMap =
             this._getVerticalSwipeGestureTypeAndFingers();
@@ -209,6 +227,53 @@ export default class TouchpadGestureCustomization extends Extension {
 
             this._extensions.push(windowSwitchingGestureExtension);
         }
+
+        /**
+         * Fullscreen / Stack Windows (Swipe Up) & Window Switching (Swipe Down)
+         */
+
+        const verticalFullscreenAndSwitchFingers =
+            verticalSwipeToFingersMap.get(
+                VerticalSwipeGestureType.FULLSCREEN_AND_WINDOW_SWITCHING
+            );
+
+        if (verticalFullscreenAndSwitchFingers?.length)
+            this._extensions.push(
+                new FullscreenAndWindowSwitchingExtension(
+                    verticalFullscreenAndSwitchFingers
+                )
+            );
+
+        /**
+         * Universal Horizontal Swipe Actions (Tab Switching & Back/Forward)
+         */
+
+        const horizontalTabSwitchingFingers = horizontalSwipeToFingersMap.get(
+            HorizontalSwipeGestureType.TAB_SWITCHING
+        );
+
+        if (horizontalTabSwitchingFingers?.length)
+            this._extensions.push(
+                new HorizontalActionSwipeExtension(
+                    horizontalTabSwitchingFingers,
+                    HorizontalSwipeGestureType.TAB_SWITCHING,
+                    this.metadata.dir.get_uri()
+                )
+            );
+
+        const horizontalUniversalBackForwardFingers =
+            horizontalSwipeToFingersMap.get(
+                HorizontalSwipeGestureType.UNIVERSAL_BACK_FORWARD
+            );
+
+        if (horizontalUniversalBackForwardFingers?.length)
+            this._extensions.push(
+                new HorizontalActionSwipeExtension(
+                    horizontalUniversalBackForwardFingers,
+                    HorizontalSwipeGestureType.UNIVERSAL_BACK_FORWARD,
+                    this.metadata.dir.get_uri()
+                )
+            );
 
         /**
          * Pinch Gestures
@@ -530,12 +595,36 @@ export default class TouchpadGestureCustomization extends Extension {
         return fingersToGestureMap;
     }
 
+    private _getLongPressFingersAndGestureType(): Map<
+        number,
+        LongPressGestureType
+    > {
+        const fingersToGestureMap = new Map<number, LongPressGestureType>();
+        if (!this.settings) return fingersToGestureMap;
+
+        const longPress3FingerGesture = this.settings.get_enum(
+            'long-press-3-finger-gesture'
+        );
+        const longPress4FingerGesture = this.settings.get_enum(
+            'long-press-4-finger-gesture'
+        );
+
+        if (longPress3FingerGesture !== LongPressGestureType.NONE)
+            fingersToGestureMap.set(3, longPress3FingerGesture);
+        if (longPress4FingerGesture !== LongPressGestureType.NONE)
+            fingersToGestureMap.set(4, longPress4FingerGesture);
+
+        return fingersToGestureMap;
+    }
+
     _initializeSettings() {
         if (this.settings) {
             Constants.ExtSettings.ALLOW_MINIMIZE_WINDOW =
                 this.settings.get_boolean('allow-minimize-window');
             Constants.ExtSettings.ALLOW_FULLSCREEN_WINDOW =
                 this.settings.get_boolean('allow-fullscreen-window');
+            Constants.ExtSettings.STACK_WINDOWS_ON_FULLSCREEN_SWIPE =
+                this.settings.get_boolean('stack-windows-on-fullscreen-swipe');
             Constants.ExtSettings.ALTTAB_ALL_WORKSPACES =
                 this.settings.get_boolean('alttab-all-workspaces');
             Constants.ExtSettings.FOLLOW_NATURAL_SCROLL =
@@ -571,6 +660,8 @@ export default class TouchpadGestureCustomization extends Extension {
                 this.settings.get_int('alttab-delay');
             Constants.TouchpadConstants.HOLD_SWIPE_DELAY_DURATION =
                 this.settings.get_int('hold-swipe-delay-duration');
+            Constants.TouchpadConstants.LONG_PRESS_DELAY_DURATION =
+                this.settings.get_int('long-press-delay-duration');
         }
     }
 

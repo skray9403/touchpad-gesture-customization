@@ -20,6 +20,7 @@ export enum VerticalSwipeGestureType {
     BRIGHTNESS_CONTROL = 5,
     WINDOW_MANIPULATION = 6,
     MEDIA_CONTROL = 7,
+    FULLSCREEN_AND_WINDOW_SWITCHING = 8,
 }
 
 export enum HorizontalSwipeGestureType {
@@ -30,6 +31,8 @@ export enum HorizontalSwipeGestureType {
     VOLUME_CONTROL = 4,
     BRIGHTNESS_CONTROL = 5,
     MEDIA_CONTROL = 6,
+    TAB_SWITCHING = 7,
+    UNIVERSAL_BACK_FORWARD = 8,
 }
 
 export enum TapGestureType {
@@ -43,6 +46,12 @@ export enum TapGestureType {
     PREVIOUS_TRACK = 7,
     MUTE = 8,
     SCREENSHOT = 9,
+    PASTE = 10,
+}
+
+export enum LongPressGestureType {
+    NONE = 0,
+    MOVE_WINDOW = 1,
 }
 
 export enum OverviewNavigationState {
@@ -68,6 +77,7 @@ export enum ForwardBackKeyBinds {
 export type BooleanSettingsKeys =
     | 'allow-minimize-window'
     | 'allow-fullscreen-window'
+    | 'stack-windows-on-fullscreen-swipe'
     | 'alttab-all-workspaces'
     | 'follow-natural-scroll'
     | 'invert-volume-gesture-direction'
@@ -77,7 +87,10 @@ export type BooleanSettingsKeys =
     | 'default-overview-gesture-direction'
     | 'enable-vertical-app-gesture';
 
-export type IntegerSettingsKeys = 'alttab-delay' | 'hold-swipe-delay-duration';
+export type IntegerSettingsKeys =
+    | 'alttab-delay'
+    | 'hold-swipe-delay-duration'
+    | 'long-press-delay-duration';
 
 export type DoubleSettingsKeys =
     | 'touchpad-speed-scale'
@@ -94,6 +107,8 @@ export type EnumSettingsKeys =
     | 'pinch-4-finger-gesture'
     | 'tap-3-finger-gesture'
     | 'tap-4-finger-gesture'
+    | 'long-press-3-finger-gesture'
+    | 'long-press-4-finger-gesture'
     | 'overview-navigation-states'
     | 'workspace-switching-states';
 
@@ -137,6 +152,10 @@ type SettingsEnumFunctions = Enum_Functions<
     Enum_Functions<
         'tap-3-finger-gesture' | 'tap-4-finger-gesture',
         TapGestureType
+    > &
+    Enum_Functions<
+        'long-press-3-finger-gesture' | 'long-press-4-finger-gesture',
+        LongPressGestureType
     > &
     Enum_Functions<'overview-navigation-states', OverviewNavigationState> &
     Enum_Functions<'workspace-switching-states', WorkspaceSwitchingState>;

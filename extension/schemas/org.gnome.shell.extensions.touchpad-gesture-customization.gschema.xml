@@ -20,6 +20,11 @@
     <value value='7' nick='PREVIOUS_TRACK' />
     <value value='8' nick='MUTE' />
     <value value='9' nick='SCREENSHOT' />
+    <value value='10' nick='PASTE' />
+  </enum>
+  <enum id='org.gnome.shell.extensions.touchpad-gesture-customization.long-press-gestures'>
+    <value value='0' nick='NONE' />
+    <value value='1' nick='MOVE_WINDOW' />
   </enum>
   <enum id='org.gnome.shell.extensions.touchpad-gesture-customization.overview-navigation-states'>
     <value value='0' nick='CYCLIC' />
@@ -39,6 +44,7 @@
     <value value='5' nick='BRIGHTNESS_CONTROL' />
     <value value='6' nick='WINDOW_MANIPULATION' />
     <value value='7' nick='MEDIA_CONTROL' />
+    <value value='8' nick='FULLSCREEN_AND_WINDOW_SWITCHING' />
   </enum>
   <enum id='org.gnome.shell.extensions.touchpad-gesture-customization.horizontal-swipe-gestures'>
     <value value='0' nick='NONE' />
@@ -48,6 +54,8 @@
     <value value='4' nick='VOLUME_CONTROL' />
     <value value='5' nick='BRIGHTNESS_CONTROL' />
     <value value='6' nick='MEDIA_CONTROL' />
+    <value value='7' nick='TAB_SWITCHING' />
+    <value value='8' nick='UNIVERSAL_BACK_FORWARD' />
   </enum>
   <schema id="org.gnome.shell.extensions.touchpad-gesture-customization" path="/org/gnome/shell/extensions/touchpad-gesture-customization/">
     <!-- See also: https://docs.gtk.org/glib/gvariant-format-strings.html -->
@@ -73,6 +81,10 @@
     <key name="hold-swipe-delay-duration" type="i">
       <default>10</default>
     </key>
+    <key name="long-press-delay-duration" type="i">
+      <default>350</default>
+      <description>Hold duration in milliseconds before a long-press gesture activates</description>
+    </key>
     <key name='allow-minimize-window' type='b'>
       <default>false</default>
       <description>If true, when swipe down on non-maximized window minimizes it</description>
@@ -80,6 +92,10 @@
     <key name='allow-fullscreen-window' type='b'>
       <default>true</default>
       <description>If true, when swipe up on maximized window fullscreens it</description>
+    </key>
+    <key name='stack-windows-on-fullscreen-swipe' type='b'>
+      <default>true</default>
+      <description>If true, sliding horizontally during the fullscreen swipe-up stacks the focused and previous window side-by-side</description>
     </key>
     <key name='follow-natural-scroll' type='b'>
       <default>true</default>
@@ -120,19 +136,27 @@
       <description>Gesture action for 4 finger pinch</description>
     </key>
     <key name="tap-3-finger-gesture" enum="org.gnome.shell.extensions.touchpad-gesture-customization.tap-gestures">
-      <default>'NONE'</default>
+      <default>'PASTE'</default>
       <description>Gesture action for 3 finger tap</description>
     </key>
     <key name="tap-4-finger-gesture" enum="org.gnome.shell.extensions.touchpad-gesture-customization.tap-gestures">
-      <default>'NONE'</default>
+      <default>'SHOW_NOTIFICATION_LIST'</default>
       <description>Gesture action for 4 finger tap</description>
     </key>
+    <key name="long-press-3-finger-gesture" enum="org.gnome.shell.extensions.touchpad-gesture-customization.long-press-gestures">
+      <default>'MOVE_WINDOW'</default>
+      <description>Gesture action for 3 finger long press</description>
+    </key>
+    <key name="long-press-4-finger-gesture" enum="org.gnome.shell.extensions.touchpad-gesture-customization.long-press-gestures">
+      <default>'NONE'</default>
+      <description>Gesture action for 4 finger long press</description>
+    </key>
     <key name="vertical-swipe-3-fingers-gesture" enum="org.gnome.shell.extensions.touchpad-gesture-customization.vertical-swipe-gestures">
-      <default>'OVERVIEW_NAVIGATION'</default>
+      <default>'FULLSCREEN_AND_WINDOW_SWITCHING'</default>
       <description>Gesture action for 3-fingers vertical swipe</description>
     </key>
     <key name="horizontal-swipe-3-fingers-gesture" enum="org.gnome.shell.extensions.touchpad-gesture-customization.horizontal-swipe-gestures">
-      <default>'WINDOW_SWITCHING'</default>
+      <default>'UNIVERSAL_BACK_FORWARD'</default>
       <description>Gesture action for 3-fingers horizontal swipe</description>
     </key>
     <key name="vertical-swipe-4-fingers-gesture" enum="org.gnome.shell.extensions.touchpad-gesture-customization.vertical-swipe-gestures">
@@ -140,7 +164,7 @@
       <description>Gesture action for 4-fingers vertical swipe</description>
     </key>
     <key name="horizontal-swipe-4-fingers-gesture" enum="org.gnome.shell.extensions.touchpad-gesture-customization.horizontal-swipe-gestures">
-      <default>'WORKSPACE_SWITCHING'</default>
+      <default>'TAB_SWITCHING'</default>
       <description>Gesture action for 4-fingers horizontal swipe</description>
     </key>
     <key name="overview-navigation-states" enum="org.gnome.shell.extensions.touchpad-gesture-customization.overview-navigation-states">

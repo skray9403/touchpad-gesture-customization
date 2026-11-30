@@ -284,6 +284,20 @@
                     </object>
                 </child>
 
+                <!-- Stack windows on fullscreen swipe -->
+                <child>
+                    <object class="AdwActionRow">
+                        <property name="title" translatable="yes">Stack windows on fullscreen swipe</property>
+                        <property name="subtitle">Slide left or right after swiping up to stack the focused and previous window side-by-side</property>
+                        <child>
+                            <object class="GtkSwitch" id="stack-windows-on-fullscreen-swipe">
+                                <property name="valign">center</property>
+                                <property name="active">True</property>
+                            </object>
+                        </child>
+                    </object>
+                </child>
+
                 <!-- Overview navigation states -->
                 <child>
                     <object class="AdwComboRow" id="overview-navigation-states">
@@ -348,6 +362,27 @@
                                 </object>
                                 </property>
                                 <property name="value">100</property>
+                            </object>
+                        </child>
+                    </object>
+                </child>
+
+                <!-- Long press activation delay (ms) -->
+                <child>
+                    <object class="AdwActionRow">
+                        <property name="title" translatable="yes">Long press activation delay (ms)</property>
+                        <property name="subtitle">Must be greater than 300 ms to avoid conflicting with tap gestures</property>
+                        <child>
+                            <object class="GtkSpinButton" id="long-press-delay-duration">
+                                <property name="valign">center</property>
+                                <property name="adjustment">
+                                    <object class="GtkAdjustment">
+                                        <property name="lower">310</property>
+                                        <property name="upper">2000</property>
+                                        <property name="step-increment">10</property>
+                                    </object>
+                                </property>
+                                <property name="value">350</property>
                             </object>
                         </child>
                     </object>

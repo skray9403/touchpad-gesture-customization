@@ -15,6 +15,7 @@ export const TouchpadConstants = {
     TOUCHPAD_BASE_HEIGHT: 300,
     TOUCHPAD_BASE_WIDTH: 400,
     HOLD_SWIPE_DELAY_DURATION: 100,
+    LONG_PRESS_DELAY_DURATION: 350,
 };
 
 export const AltTabConstants = {
@@ -42,6 +43,7 @@ export const OverviewControlsState = {
 export const ExtSettings = {
     ALLOW_MINIMIZE_WINDOW: false,
     ALLOW_FULLSCREEN_WINDOW: true,
+    STACK_WINDOWS_ON_FULLSCREEN_SWIPE: true,
     ALTTAB_ALL_WORKSPACES: false,
     FOLLOW_NATURAL_SCROLL: true,
     APP_GESTURES: false,

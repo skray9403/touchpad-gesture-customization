@@ -27,6 +27,14 @@
             <item translatable="yes">Previous Track</item>
             <item translatable="yes">Mute/Unmute</item>
             <item translatable="yes">Screenshot</item>
+            <item translatable="yes">Paste</item>
+        </items>
+    </object>
+
+    <object class="GtkStringList" id="long_press_gestures_model">
+        <items>
+            <item translatable="yes">None</item>
+            <item translatable="yes">Move Window</item>
         </items>
     </object>
 
@@ -40,6 +48,7 @@
             <item translatable="yes">Brightness Control</item>
             <item translatable="yes">Window Manipulation</item>
             <item translatable="yes">Media Control</item>
+            <item translatable="yes">Fullscreen / Stack (Up) &amp; Window Switching (Down)</item>
         </items>
     </object>
 
@@ -52,6 +61,8 @@
             <item translatable="yes">Volume Control</item>
             <item translatable="yes">Brightness Control</item>
             <item translatable="yes">Media Control</item>
+            <item translatable="yes">Switch Tabs (Ctrl+Tab / Ctrl+Shift+Tab)</item>
+            <item translatable="yes">Back / Forward (Universal)</item>
         </items>
     </object>
 
@@ -154,6 +165,30 @@
                     <object class="AdwComboRow" id="tap-4-finger-gesture">
                         <property name="title" translatable="yes">4-fingers tap gesture</property>
                         <property name="model">tap_gestures_model</property>
+                    </object>
+                </child>
+            </object>
+        </child>
+
+        <!-- Long Press Gestures -->
+        <child>
+            <object class="AdwPreferencesGroup">
+                <property name="title">Long Press Gestures</property>
+                <property name="description" translatable="yes">Hold your fingers still until the long press activates, then drag to move the focused window.</property>
+
+                <!-- 3 finger long press gesture -->
+                <child>
+                    <object class="AdwComboRow" id="long-press-3-finger-gesture">
+                        <property name="title" translatable="yes">3-fingers long press gesture</property>
+                        <property name="model">long_press_gestures_model</property>
+                    </object>
+                </child>
+
+                <!-- 4 finger long press gesture -->
+                <child>
+                    <object class="AdwComboRow" id="long-press-4-finger-gesture">
+                        <property name="title" translatable="yes">4-fingers long press gesture</property>
+                        <property name="model">long_press_gestures_model</property>
                     </object>
                 </child>
             </object>
